@@ -40,17 +40,66 @@ R// Puede usar la instrucción INSERT INTO para agregar un único registro
 
 11.¿Qué función realiza el comando SQL UPDATE en una base de datos y ejemplo?
 
-R// Para modificar los datos que contiene actualmente una tabla, se usa la instrucción
- UPDATE, a la que se suele denominar "consulta de actualización". La instrucción
- UPDATE puede modificar uno o varios registros y, por lo general, tiene esta forma.
+R// El comando SQL UPDATE se utiliza para modificar registros existentes en una tabla de una base de datos. Su función principal es cambiar los valores de una o más columnas en filas que cumplan con una condición específica.
+La sintaxis básica del comando UPDATE es:
+sqlCopyUPDATE nombre_tabla
+SET columna1 = valor1, columna2 = valor2, ...
+WHERE condición;
+Veamos un ejemplo práctico:
+Supongamos que tenemos una tabla llamada "empleados" con los siguientes datos:
+Copyid | nombre  | salario | departamento
+---+---------+---------+--------------
+1  | Ana     | 50000   | Ventas
+2  | Carlos  | 55000   | Marketing
+3  | Elena   | 52000   | Ventas
+4  | David   | 60000   | IT
+Aquí tienes algunos ejemplos de cómo usar el comando UPDATE:
 
+Actualizar un solo registro:
+sqlCopyUPDATE empleados
+SET salario = 53000
+WHERE id = 1;
+Este comando aumentará el salario de Ana a 53000.
+Actualizar múltiples columnas
 12.¿Qué función realiza el comando SQL SELECT en una base de datos y ejemplo?
 
-R// Una cláusula SELECT se usa para especificar los nombres de los campos
- que contienen los datos que quiere usar en una consulta. También puede
- usar expresiones en lugar de o además de los campos. Incluso puede
- usar otra instrucción SELECT como campo, esto se conoce como una subconsulta.
+R// El comando SQL SELECT es uno de los más fundamentales y ampliamente utilizados en SQL. Su función principal es recuperar datos de una o más tablas en una base de datos. Permite consultar y filtrar información específica según los criterios que se definan.
+Las principales funciones del comando SELECT incluyen:
+
+Recuperar datos de una o múltiples tablas
+Filtrar registros basándose en condiciones específicas
+Ordenar los resultados
+Agrupar datos
+Realizar cálculos sobre los datos
+
+La sintaxis básica del comando SELECT es:
+sqlCopySELECT columna1, columna2, ...
+FROM nombre_tabla
+WHERE condición;
+Veamos un ejemplo práctico:
+Supongamos que tenemos una tabla llamada "productos" con los siguientes datos:
+Copyid | nombre      | precio | categoria
+---+-------------+--------+----------
+1  | Laptop      | 800    | Electrónica
+2  | Smartphone  | 500    | Electrónica
+3  | Camisa      | 30     | Ropa
 
 13.¿Qué función realiza el comando SQL DELECT en una base de datos y ejemplo?
 
-R// Una cláusula SELECT se usa para especificar los nombres de los campos que contienen los datos que quiere usar en una consulta. También puede usar expresiones en lugar de o además de los campos. Incluso puede usar otra instrucción SELECT como campo, esto se conoce como una subconsulta.
+R// El comando SQL DELETE se utiliza para eliminar registros existentes en una tabla de una base de datos. Su función principal es borrar una o más filas de una tabla que cumplan con una condición específica.
+La sintaxis básica del comando DELETE es la siguiente:
+sqlCopyDELETE FROM nombre_tabla
+WHERE condición;
+Aquí tienes un ejemplo práctico:
+Supongamos que tenemos una tabla llamada "empleados" con los siguientes datos:
+Copyid | nombre  | edad | departamento
+
+1  | Ana     | 28   | Ventas
+2  | Carlos  | 35   | Marketing
+3  | Elena   | 42   | Ventas
+4  | David   | 31   | IT
+Si quisiéramos eliminar a todos los empleados del departamento de Ventas, usaríamos el siguiente comando DELETE:
+sqlCopyDELETE FROM empleados
+WHERE departamento = 'Ventas';
+Después de ejecutar este comando, la tabla quedaría así:
+Copyid | nombre  | edad | departamento
